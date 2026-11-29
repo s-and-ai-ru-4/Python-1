@@ -66,7 +66,7 @@ except ValueError:
 
 
 # IndexError
-
+# Contract: Input sequence l (e.g. [1, 2, 3, 4]), access l[4] -> raises IndexError when len(l) <= 4; prints out-of-range message; l is not mutated.
 l = [1, 2, 3, 4]
 
 try:

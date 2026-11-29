@@ -1,0 +1,33 @@
+{
+  "issue": "GitHub Issue #6 (R25-T051)",
+  "target_file": "Exception_Handling_in_Python.py",
+  "source_lines": {
+    "contract_comment": 69,
+    "fixture_definition": 70,
+    "try_block": 72,
+    "indexed_access": 73,
+    "except_handler": 75,
+    "handler_output": 76
+  },
+  "test_inputs": {
+    "smallest_valid_input": {
+      "list": [1],
+      "valid_indices": [0],
+      "boundary_index": 4
+    },
+    "ordinary_fixture": {
+      "list": [1, 2, 3, 4],
+      "valid_indices": [0, 1, 2, 3],
+      "boundary_index": 4
+    },
+    "repeated_value_boundary": {
+      "list": [2, 2, 2, 2],
+      "valid_indices": [0, 3],
+      "boundary_index": 4
+    },
+    "in_bounds_source_block_input": {
+      "list": [1, 2, 3, 4, 5],
+      "accessed_index": 4
+    }
+  }
+}
