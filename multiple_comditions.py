@@ -20,3 +20,7 @@ if condition, even though it's already decided that the first condition worked. 
 On the other hand, when you use elif, if one condition is satisfied, the program exits the rest of the conditions and doesn't continue checking. 
 It’s more efficient and clean, as it immediately moves to the correct option without unnecessary steps.
 """
+
+# Protected condition: line 6 (`elif user == 2:`) uses exact equality so inputs >= 3
+# are not captured by the second branch and instead reach line 8 (`elif user == 3:`)
+# or line 10 (`else:`).
