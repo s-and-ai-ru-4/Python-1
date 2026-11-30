@@ -1,0 +1,98 @@
+{
+  "task": "R25-T059",
+  "module": "Type_of_angles_of_triangle.py",
+  "tool_versions": {
+    "python": "3.14.6",
+    "pytest": "pytest 9.1.1"
+  },
+  "pytest": {
+    "command": "pytest test_type_of_angles_of_triangle.py --tb=short",
+    "returncode": 0,
+    "test_count": 5,
+    "output": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.6, pytest-9.1.1, pluggy-1.7.0\nrootdir: /Users/daksh/.gemini/antigravity/scratch/Python-1\nplugins: cov-7.1.0, anyio-4.14.2\ncollected 5 items\n\ntest_type_of_angles_of_triangle.py .....                                 [100%]\n\n============================== 5 passed in 0.05s ==============================="
+  },
+  "fixture_checks": [
+    {
+      "name": "smallest_valid_input_acute",
+      "input": [
+        "60",
+        "60",
+        "60"
+      ],
+      "precondition": "Type_of_angles_of_triangle.py line 6 (`angles = []`), lines 8-12 (`myDict`), line 54 (sum == 180), line 64 (`angle1 < 90 and angle2 < 90 and angle3 < 90`)",
+      "expected_return": null,
+      "expected_triangle_type": "Acute Angle Triangle",
+      "actual_return": null,
+      "passed": true
+    },
+    {
+      "name": "ordinary_input_right",
+      "input": [
+        "90",
+        "45",
+        "45"
+      ],
+      "precondition": "Type_of_angles_of_triangle.py line 54 (sum == 180), line 61 (`angle1 == 90 or angle2 == 90 or angle3 == 90`)",
+      "expected_return": null,
+      "expected_triangle_type": "Right Angle Triangle",
+      "actual_return": null,
+      "passed": true
+    }
+  ],
+  "complexity_experiment": {
+    "input_size_variable": "N (batch size of triangle evaluations)",
+    "single_call_complexity": "O(1) time and O(1) auxiliary space",
+    "seed": 42,
+    "isolated_operation": "Algorithmic classification logic lines 54-68 excluding console I/O",
+    "measurements": [
+      {
+        "batch_size_N": 200,
+        "repetitions": 5,
+        "timings_ns": [
+          15916,
+          22958,
+          14792,
+          14625,
+          14708
+        ],
+        "median_ns": 14792,
+        "min_ns": 14625,
+        "max_ns": 22958,
+        "range_ns": 8333,
+        "all_correct": true
+      },
+      {
+        "batch_size_N": 1000,
+        "repetitions": 5,
+        "timings_ns": [
+          73500,
+          71959,
+          71250,
+          70250,
+          73166
+        ],
+        "median_ns": 71959,
+        "min_ns": 70250,
+        "max_ns": 73500,
+        "range_ns": 3250,
+        "all_correct": true
+      },
+      {
+        "batch_size_N": 5000,
+        "repetitions": 5,
+        "timings_ns": [
+          355209,
+          343625,
+          347250,
+          347833,
+          348375
+        ],
+        "median_ns": 347833,
+        "min_ns": 343625,
+        "max_ns": 355209,
+        "range_ns": 11584,
+        "all_correct": true
+      }
+    ]
+  }
+}

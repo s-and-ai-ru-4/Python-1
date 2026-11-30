@@ -68,4 +68,19 @@ def angle_type():
         print(myDict.get("Has an angle more than 90°"))
 
 
-angle_type()
+# Complexity:
+# Input-size variable:
+#   For a single invocation of angle_type(), the input size is constant (k = 3 angles).
+#   Algorithm operations:
+#     - 3 range checks (0 < angle < 180) and 3 list appends: O(1) time, O(1) space.
+#     - 1 sum operation (sum_of_angles): O(1) time.
+#     - At most 3 conditional comparisons and 1 dictionary lookup: O(1) time.
+#   Theoretical worst-case: O(1) time and O(1) auxiliary space (angles list of length 3).
+#   Batch scaling observation:
+#     When evaluating a batch of N triangle angle triples in memory (excluding console I/O),
+#     the observed scaling across N in {200, 1000, 5000} is strictly O(N) linear time.
+#     Timings and measurements are recorded in work/R25-T059/results.json.
+
+
+if __name__ == "__main__":
+    angle_type()
