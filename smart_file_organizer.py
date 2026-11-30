@@ -34,6 +34,11 @@ FILE_CATEGORIES = {
 }
 
 
+def _folder_needs_creation(folder_path: str) -> bool:
+    """Check whether folder_path does not exist and needs creation."""
+    return not os.path.exists(folder_path)
+
+
 def create_folder(folder_path: str) -> None:
     """
     Create a folder if it does not already exist.
@@ -41,7 +46,7 @@ def create_folder(folder_path: str) -> None:
     Args:
         folder_path: Path of the folder to create.
     """
-    if not os.path.exists(folder_path):
+    if _folder_needs_creation(folder_path):
         os.makedirs(folder_path)
 
 
