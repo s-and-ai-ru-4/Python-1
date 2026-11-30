@@ -10,8 +10,9 @@ module = importlib.util.module_from_spec(spec)
 assert spec.loader is not None
 spec.loader.exec_module(module)
 
-# Source line in generate_number delegates to randint(0, 9), whose inclusive
-# bounds permit 0 and 9; the function contract therefore has no absent value.
+# Source line 9 delegates to randint(0, 9), whose inclusive bounds permit 0
+# and 9; the function contract therefore has no absent value. Since the public
+# function takes no input, 0 is its smallest possible result, not an input.
 with patch.object(module.random, "randint", return_value=0) as randint:
     assert module.generate_number() == 0
     randint.assert_called_once_with(0, 9)
