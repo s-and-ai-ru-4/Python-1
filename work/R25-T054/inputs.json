@@ -1,0 +1,38 @@
+{
+  "issue": "GitHub Issue #9 (R25-T054)",
+  "target_file": "HangMan Game.py",
+  "note": "HangMan_Includes.py is missing from the repository. All inputs below ('A', 'BANANA', and the 120 seeded cases) are controlled test-domain inputs using a mocked HangMan_Includes module, not verified members of a production incl.names list.",
+  "source_lines": {
+    "imports_and_missing_includes": 3,
+    "state_init": "6-12",
+    "input_tracking": "26-32",
+    "occurrence_search_fix": "39-44",
+    "reveal_loop": "46-52"
+  },
+  "test_inputs": {
+    "smallest_valid_case": {
+      "name": "A",
+      "inp": "A"
+    },
+    "ordinary_case": {
+      "name": "BANANA",
+      "inp": "A"
+    },
+    "end_to_end_game_loop": {
+      "chosen_name": "BANANA",
+      "scripted_inputs": ["A", "A", "Z", "B", "N", "0"]
+    },
+    "seeded_property_cases": {
+      "count": 120,
+      "seed": 20261130,
+      "alphabet": "ABCDEFGH",
+      "word_length_range": [1, 12],
+      "guess_length_range": [1, 3]
+    },
+    "mutation_check": {
+      "broken_line": "t = temp.index(inp) + 1",
+      "name": "BANANA",
+      "inp": "A"
+    }
+  }
+}

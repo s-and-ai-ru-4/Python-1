@@ -37,9 +37,11 @@ while True:
             temp = name
             while temp != "":
                 if inp in temp:
-                    indx.append(t + temp.index(inp))
-                    t = temp.index(inp) + 1
-                    temp = temp[t:]
+                    # Invariant: t tracks the cumulative offset in `name` so every match index is accurate and len(result_lst) == len(name).
+                    step = temp.index(inp) + 1
+                    indx.append(t + step - 1)
+                    t += step
+                    temp = temp[step:]
                 else:
                     break
 
