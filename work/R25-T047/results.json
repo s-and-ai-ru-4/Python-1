@@ -1,0 +1,66 @@
+{
+  "task": "R25-T047",
+  "module": "friday.py",
+  "tool_versions": {
+    "python": "3.14.6",
+    "pytest": "pytest 9.2.0"
+  },
+  "pytest": {
+    "command": "pytest test_friday.py --tb=short",
+    "returncode": 0,
+    "test_count": 4,
+    "output": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.6, pytest-9.2.0, pluggy-1.7.0\nrootdir: /Users/priyumdeb/Documents/excellence/sai-project-python-1/Python-1\nplugins: platformdirs-4.14.5, asyncio-1.4.1, anyio-4.14.1\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollected 4 items\n\ntest_friday.py ....                                                      [100%]\n\n=============================== warnings summary ===============================\n../../../../../../Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/anyio/pytest_plugin.py:14\n  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n========================= 4 passed, 1 warning in 0.02s =========================\n\n/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/pytest_asyncio/plugin.py:300: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the \"fixture\" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\"\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+  },
+  "doctest": {
+    "attempted": 10,
+    "failed": 0
+  },
+  "fixture_checks": [
+    {
+      "name": "smallest_valid_input",
+      "input": [
+        ""
+      ],
+      "precondition": "friday.py line 40 (`var = 1`), line 42 (`while var > 0:`), line 45 (`x = input()`), line 46 (`\"notepad\" in x` False)",
+      "expected_stdout": "How can I help you Sir : anything more\nHow can I help you Sir : ",
+      "expected_spoken": [
+        "How can I help you Sir",
+        "How can I help you Sir"
+      ],
+      "expected_commands": [],
+      "actual_stdout": "How can I help you Sir : anything more\nHow can I help you Sir : ",
+      "actual_spoken": [
+        "How can I help you Sir",
+        "How can I help you Sir"
+      ],
+      "actual_commands": [],
+      "passed": true
+    },
+    {
+      "name": "ordinary_input",
+      "input": [
+        "open notepad"
+      ],
+      "precondition": "friday.py line 42 (`while var > 0:`), lines 46-48 (`\"notepad\" in x` and `\"open\" in x` True -> lines 49-50 execute)",
+      "expected_stdout": "How can I help you Sir : anything more\nHow can I help you Sir : ",
+      "expected_spoken": [
+        "How can I help you Sir",
+        "Here it is , sir",
+        "How can I help you Sir"
+      ],
+      "expected_commands": [
+        "notepad"
+      ],
+      "actual_stdout": "How can I help you Sir : anything more\nHow can I help you Sir : ",
+      "actual_spoken": [
+        "How can I help you Sir",
+        "Here it is , sir",
+        "How can I help you Sir"
+      ],
+      "actual_commands": [
+        "notepad"
+      ],
+      "passed": true
+    }
+  ]
+}
