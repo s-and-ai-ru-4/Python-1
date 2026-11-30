@@ -20,5 +20,5 @@ output = io.StringIO()
 with contextlib.redirect_stdout(output):
     result = doctest.testmod(module, verbose=False)
 assert result.failed == 0, f"{result.failed} documentation examples failed"
-assert result.attempted >= 4, f"expected examples to execute; saw {result.attempted}"
+assert result.attempted >= 5, f"expected examples to execute; saw {result.attempted}"
 print(f"{result.attempted} documentation examples and 4 explicit assertions passed")

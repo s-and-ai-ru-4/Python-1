@@ -6,17 +6,19 @@ Provides basic operations: add, subtract, multiply, divide.
 Example usage:
 >>> add(2, 3)
 5
-
-Worked example for add:
-The inputs are x = 2 and y = 3. Inside add, Python evaluates x + y, so the
-intermediate addition is 2 + 3. The function returns 5; it does not change
-either input. A neighboring supported input is add(2, 4), which returns 6.
+>>> add(2, 4)
+6
 >>> subtract(10, 4)
 6
 >>> multiply(3, 4)
 12
 >>> divide(8, 2)
 4.0
+
+Worked example for add:
+The inputs are x = 2 and y = 3. Inside add, Python evaluates x + y, so the
+intermediate addition is 2 + 3. The function returns 5; it does not change
+either input.
 """
 
 
