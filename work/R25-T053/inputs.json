@@ -1,0 +1,51 @@
+{
+  "issue": "GitHub Issue #8 (R25-T053)",
+  "target_file": "Pomodoro (tkinter).py",
+  "function": "change_background(*args)",
+  "source_lines": {
+    "pink_constant": 4,
+    "bg_colors_dict_start": 11,
+    "bg_colors_dict_end": 17,
+    "change_background_def": 30,
+    "docstring": 31,
+    "bg_color_var_get": 32,
+    "dict_lookup_with_fallback": 33,
+    "widget_configs": {
+      "window": 34,
+      "canvas": 35,
+      "label": 36,
+      "tick_label": 37,
+      "work_label": 38,
+      "break_label": 39
+    }
+  },
+  "test_inputs": {
+    "smallest_valid_input": {
+      "bg_color_var": "Pink",
+      "args": []
+    },
+    "ordinary_callback_input": {
+      "bg_color_var": "Green",
+      "args": ["Green"]
+    },
+    "ignored_callback_args_input": {
+      "bg_color_var": "Green",
+      "args": ["Blue"]
+    },
+    "complete_five_color_domain": {
+      "Pink": "#e2979c",
+      "Green": "#9bdeac",
+      "Blue": "#1f75fe",
+      "Yellow": "#ffcc00",
+      "Purple": "#b19cd9"
+    },
+    "unknown_color_fallback_inputs": [
+      "",
+      "Red",
+      "pink",
+      "#e2979c",
+      "Unknown",
+      null
+    ]
+  }
+}

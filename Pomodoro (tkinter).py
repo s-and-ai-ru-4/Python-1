@@ -28,6 +28,7 @@ custom_break_min = DEFAULT_BREAK_MIN
 
 # ---------------------------- BACKGROUND COLOR CHANGE FUNCTION ------------------------------- #
 def change_background(*args):
+    """Apply bg_colors[bg_color_var.get()] (ignoring *args; e.g. 'Green' -> '#9bdeac') to all six widgets."""
     selected = bg_color_var.get()
     new_color = bg_colors.get(selected, PINK)
     window.config(bg=new_color)
