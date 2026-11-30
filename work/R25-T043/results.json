@@ -1,0 +1,141 @@
+{
+  "task": "R25-T043",
+  "student": "Rakshit Daksh (2601010279)",
+  "item": "dec_to_hex.py",
+  "timestamp": "2026-11-30 09:10:02 UTC",
+  "duration_seconds": 0.238,
+  "overall_success": true,
+  "native_check": {
+    "command": "/Users/rakshitdaksh/Downloads/Python-1/.venv/bin/python3 -m pytest /Users/rakshitdaksh/Downloads/Python-1/test_dec_to_hex.py -v --tb=short",
+    "test_count": 70,
+    "passed": true
+  },
+  "tool_versions": {
+    "python": "3.14.6 (v3.14.6:c63aec69bd5, Jun 10 2026, 08:07:54) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "executable": "/Users/rakshitdaksh/Downloads/Python-1/.venv/bin/python3",
+    "pytest": "9.2.0",
+    "git_commit": "be476aae2ad288553d33dd2f545bb98f4cc32f52",
+    "git_branch": "R25-T043"
+  },
+  "oracle_checks": [
+    {
+      "check": "Precondition source lines established",
+      "preconditions": [
+        {
+          "source_line": 1,
+          "anchor": "def dec_to_hex(dec_num: int | str) -> str: (function signature)"
+        },
+        {
+          "source_line": 11,
+          "anchor": "return hex(int(dec_num)) (base-16 conversion)"
+        },
+        {
+          "source_line": 15,
+          "anchor": "dec_num = input(...) (interactive CLI input anchor)"
+        },
+        {
+          "source_line": 16,
+          "anchor": "print(hex(int(dec_num))) (interactive CLI print anchor)"
+        }
+      ],
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "Smallest valid input (0) returned value",
+      "input": 0,
+      "expected": "0x0",
+      "actual": "0x0",
+      "passed": true,
+      "source_precondition_line": 1
+    },
+    {
+      "check": "Smallest valid input mutation isolation",
+      "input": 0,
+      "expected": "No mutation to caller value or identity",
+      "actual": "Input identity and value unmutated",
+      "passed": true
+    },
+    {
+      "check": "Ordinary input (255) returned value",
+      "input": 255,
+      "expected": "0xff",
+      "actual": "0xff",
+      "passed": true,
+      "source_precondition_line": 1
+    },
+    {
+      "check": "Ordinary input mutation isolation",
+      "input": 255,
+      "expected": "No mutation to caller argument",
+      "actual": "Input unmutated",
+      "passed": true
+    },
+    {
+      "check": "Cross-check against independent oracle (tested 29 values, >= 20 required)",
+      "cases_tested": 29,
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "sample_comparisons": [
+        {
+          "input": 0,
+          "oracle_expected": "0x0",
+          "actual": "0x0",
+          "passed": true
+        },
+        {
+          "input": 1,
+          "oracle_expected": "0x1",
+          "actual": "0x1",
+          "passed": true
+        },
+        {
+          "input": 2,
+          "oracle_expected": "0x2",
+          "actual": "0x2",
+          "passed": true
+        },
+        {
+          "input": 3,
+          "oracle_expected": "0x3",
+          "actual": "0x3",
+          "passed": true
+        },
+        {
+          "input": 4,
+          "oracle_expected": "0x4",
+          "actual": "0x4",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "check": "Numeric string input conversion equivalence",
+      "inputs": [
+        "0",
+        "10",
+        "255",
+        "-16"
+      ],
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "Error contracts (ValueError on non-numeric, TypeError on invalid type)",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "Mocked external I/O execution anchor",
+      "input": "Mocked stdin '255\\n'",
+      "expected": "0xff",
+      "actual": "0xff",
+      "passed": true
+    }
+  ]
+}
