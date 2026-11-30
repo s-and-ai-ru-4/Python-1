@@ -1,0 +1,42 @@
+{
+  "issue": "GitHub Issue #10 (R25-T055)",
+  "target_file": "Voice Command Calculator.py",
+  "function": "get_operator_fn(op)",
+  "behavior_record": {
+    "public_input": "operator string op",
+    "return_value": "callable from Python's standard-library operator module",
+    "mutation_behavior": "no shared-state mutation",
+    "function_dependencies": ["operator (standard library)"],
+    "module_level_external_dependencies_excluded": [
+      "speech_recognition",
+      "Microphone(device_index=1)",
+      "Recognizer.recognize_google (network)"
+    ]
+  },
+  "source_anchors": {
+    "get_operator_fn_def": 15,
+    "operator_mapping_start": 16,
+    "operator_mapping_end": 29,
+    "eval_binary_expr_conversion": 33,
+    "eval_binary_expr_call": 34
+  },
+  "test_inputs": {
+    "smallest_valid": {
+      "op": "+",
+      "operands": [1, 1],
+      "expected_result": 2
+    },
+    "ordinary": {
+      "op": "divided by",
+      "operands": [8, 2],
+      "expected_result": 4.0
+    },
+    "repeated_plus_calls": 3,
+    "interleaved_sequence": [
+      {"op": "+", "operands": [1, 1], "expected": 2},
+      {"op": "divided by", "operands": [8, 2], "expected": 4.0},
+      {"op": "+", "operands": [1, 1], "expected": 2}
+    ],
+    "unknown_operators": ["unknown", "/", "**", ""]
+  }
+}
