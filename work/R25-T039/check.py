@@ -7,8 +7,9 @@ import random
 import statistics
 import sys
 import time
-sys.set_int_max_str_digits(20000)
 from pathlib import Path
+
+sys.set_int_max_str_digits(20000)
 
 source = Path(__file__).resolve().parents[2] / "Sum of digits of a number.py"
 spec = importlib.util.spec_from_file_location("sum_digits_script", source)
