@@ -57,6 +57,11 @@ t2.place(x=10, y=220)
 
 
 def show1():
+    """Decode `name1` into `result1` by shifting ASCII letters back by 1.
+
+    Raises KeyError on `codes[x]` for any character outside a-z, A-Z, or space,
+    leaving `name1` and `result1` unmodified so subsequent valid calls succeed.
+    """
     data1 = name1.get()
     codes = {
         "b": "a",
