@@ -9,10 +9,15 @@ def rotate(n):
     if len(a) == 0:
         return print([])
     l = []
-    for i in range(1, len(a) + 1):
-        a = [a[(i + 1) % (len(a))] for i in range(0, len(a))]
-        l += ["".join(a)]
+    for _ in range(len(a)):
+        a = _shift_left_once(a)
+        l.append("".join(a))
     print(l)
+
+
+def _shift_left_once(chars):
+    """Return a new list with elements of chars rotated left by one position."""
+    return chars[1:] + chars[:1]
 
 
 string = str(input())
