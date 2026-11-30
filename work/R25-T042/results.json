@@ -1,0 +1,258 @@
+{
+  "task": "R25-T042",
+  "student": "Rakshit Daksh (2601010279)",
+  "item": "Polyline.py",
+  "timestamp": "2026-11-30 08:11:55 UTC",
+  "duration_seconds": 0.22,
+  "overall_success": true,
+  "native_check": {
+    "command": "/Users/rakshitdaksh/Downloads/Python-1/.venv/bin/python3 -m pytest /Users/rakshitdaksh/Downloads/Python-1/test_Polyline.py -v --tb=short",
+    "test_count": 23,
+    "passed": true
+  },
+  "tool_versions": {
+    "python": "3.14.6 (v3.14.6:c63aec69bd5, Jun 10 2026, 08:07:54) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "executable": "/Users/rakshitdaksh/Downloads/Python-1/.venv/bin/python3",
+    "pytest": "9.2.0",
+    "git_commit": "be476aae2ad288553d33dd2f545bb98f4cc32f52",
+    "git_branch": "R25-T042"
+  },
+  "boundary_checks": [
+    {
+      "check": "Precondition source lines & data anchors established",
+      "anchors": [
+        {
+          "source_line": 9,
+          "anchor": "polyline = [] (initial state fixture)"
+        },
+        {
+          "source_line": 12,
+          "anchor": "def click(pos): (handler interface definition)"
+        },
+        {
+          "source_line": 26,
+          "anchor": "polyline.append(pos) (observable mutation)"
+        },
+        {
+          "source_line": 33,
+          "anchor": "polyline = [] (clear state reset fixture)"
+        },
+        {
+          "source_line": 45,
+          "anchor": "create_frame('Echo click', 300, 200) (supported canvas boundary)"
+        }
+      ],
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "Smallest valid input (0, 0) returned value",
+      "input": [
+        0,
+        0
+      ],
+      "expected": null,
+      "actual": null,
+      "passed": true,
+      "source_precondition_line": 12
+    },
+    {
+      "check": "Smallest valid input (0, 0) observable mutation",
+      "input": [
+        0,
+        0
+      ],
+      "expected_polyline": [
+        [
+          0,
+          0
+        ]
+      ],
+      "actual_polyline": [
+        [
+          0,
+          0
+        ]
+      ],
+      "passed": true,
+      "source_precondition_line": 26
+    },
+    {
+      "check": "Ordinary interior input (150, 100) returned value",
+      "input": [
+        150,
+        100
+      ],
+      "expected": null,
+      "actual": null,
+      "passed": true,
+      "source_precondition_line": 12
+    },
+    {
+      "check": "Ordinary interior input (150, 100) observable mutation",
+      "input": [
+        150,
+        100
+      ],
+      "expected_polyline": [
+        [
+          150,
+          100
+        ]
+      ],
+      "actual_polyline": [
+        [
+          150,
+          100
+        ]
+      ],
+      "passed": true,
+      "source_precondition_line": 26
+    },
+    {
+      "check": "Supported canvas boundary partition assertions",
+      "boundary_table": [
+        {
+          "case": "top_left_origin",
+          "point": [
+            0,
+            0
+          ],
+          "passed": true
+        },
+        {
+          "case": "bottom_right_max",
+          "point": [
+            300,
+            200
+          ],
+          "passed": true
+        },
+        {
+          "case": "top_right_corner",
+          "point": [
+            300,
+            0
+          ],
+          "passed": true
+        },
+        {
+          "case": "bottom_left_corner",
+          "point": [
+            0,
+            200
+          ],
+          "passed": true
+        },
+        {
+          "case": "x_mid_y_zero",
+          "point": [
+            150,
+            0
+          ],
+          "passed": true
+        },
+        {
+          "case": "x_zero_y_mid",
+          "point": [
+            0,
+            100
+          ],
+          "passed": true
+        },
+        {
+          "case": "x_max_y_mid",
+          "point": [
+            300,
+            100
+          ],
+          "passed": true
+        },
+        {
+          "case": "x_mid_y_max",
+          "point": [
+            150,
+            200
+          ],
+          "passed": true
+        }
+      ],
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "source_precondition_line": 45
+    },
+    {
+      "check": "Exterior points handled without arbitrary rejection rules",
+      "inputs": [
+        [
+          -1,
+          100
+        ],
+        [
+          150,
+          -1
+        ],
+        [
+          301,
+          100
+        ],
+        [
+          150,
+          201
+        ]
+      ],
+      "expected": "Accepted without synthetic exceptions",
+      "actual": "Preserved source contract",
+      "passed": true
+    },
+    {
+      "check": "Sequential accumulation & clear() reset to anchor polyline = []",
+      "state_after_clicks": [
+        [
+          10,
+          20
+        ],
+        [
+          30,
+          40
+        ]
+      ],
+      "state_after_clear": [],
+      "expected_after_clear": [],
+      "passed": true,
+      "source_precondition_line": 33
+    },
+    {
+      "check": "Canvas draw contract (single point vs connecting lines)",
+      "single_point_drawn": [
+        [
+          [
+            100,
+            100
+          ],
+          "White"
+        ]
+      ],
+      "lines_drawn": [
+        [
+          [
+            100,
+            100
+          ],
+          [
+            200,
+            150
+          ],
+          2,
+          "White"
+        ]
+      ],
+      "expected": true,
+      "actual": true,
+      "passed": true
+    }
+  ]
+}

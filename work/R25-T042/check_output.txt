@@ -1,0 +1,41 @@
+======================================================================
+R25-T042 Focused Check Runner: Polyline.py (click boundary contract)
+======================================================================
+Python executable: /Users/rakshitdaksh/Downloads/Python-1/.venv/bin/python3
+Python version:    3.14.6
+Platform:          macOS-27.2.1-arm64-arm-64bit-Mach-O
+Pytest version:    9.2.0
+Git commit:        be476aae2ad288553d33dd2f545bb98f4cc32f52
+Git branch:        R25-T042
+----------------------------------------------------------------------
+[1/2] Running Native Pytest Check...
+Native command:    /Users/rakshitdaksh/Downloads/Python-1/.venv/bin/python3 -m pytest /Users/rakshitdaksh/Downloads/Python-1/test_Polyline.py -v --tb=short
+Tests discovered:  23
+Native test pass:  True
+----------------------------------------------------------------------
+[2/2] Running Programmatic Boundary & Mutation Checks...
+[PASS] Precondition source lines & data anchors established
+       Expected: True
+       Actual:   True
+[PASS] Smallest valid input (0, 0) returned value
+       Expected: None
+       Actual:   None
+[PASS] Smallest valid input (0, 0) observable mutation
+[PASS] Ordinary interior input (150, 100) returned value
+       Expected: None
+       Actual:   None
+[PASS] Ordinary interior input (150, 100) observable mutation
+[PASS] Supported canvas boundary partition assertions
+       Expected: True
+       Actual:   True
+[PASS] Exterior points handled without arbitrary rejection rules
+       Expected: Accepted without synthetic exceptions
+       Actual:   Preserved source contract
+[PASS] Sequential accumulation & clear() reset to anchor polyline = []
+[PASS] Canvas draw contract (single point vs connecting lines)
+       Expected: True
+       Actual:   True
+======================================================================
+Execution complete in 0.22s
+Overall Result: SUCCESS
+======================================================================
