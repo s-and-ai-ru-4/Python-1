@@ -1,0 +1,43 @@
+======================================================================
+R25-T045 Focused Check Runner: ping_subnet.py (repeatability & isolation)
+======================================================================
+Python executable: /Users/rakshitdaksh/Downloads/Python-1/.venv/bin/python
+Python version:    3.14.6
+Platform:          macOS-27.2.1-arm64-arm-64bit-Mach-O
+Pytest version:    9.2.0
+Git commit:        be476aae2ad288553d33dd2f545bb98f4cc32f52
+Git branch:        R25-T045
+----------------------------------------------------------------------
+[1/2] Running Native Pytest Check...
+Native command:    /Users/rakshitdaksh/Downloads/Python-1/.venv/bin/python -m pytest /Users/rakshitdaksh/Downloads/Python-1/test_ping_subnet.py -v --tb=short
+Tests discovered:  17
+Native test pass:  True
+----------------------------------------------------------------------
+[2/2] Running Programmatic Repeatability & Isolation Checks...
+[PASS] Precondition source lines verification
+       Expected: True
+       Actual:   True
+[PASS] Smallest valid input returned value and log output
+[PASS] Smallest valid input mutation isolation
+       Expected: 0.0.0
+       Actual:   0.0.0
+[PASS] Ordinary input returned value and log output (Line 34 anchor)
+[PASS] Ordinary input mutation isolation
+       Expected: 111.111.111
+       Actual:   111.111.111
+[PASS] Repeatability check (two isolated runs of fixture A)
+       Expected: True
+       Actual:   True
+[PASS] Interleaved isolation (fixture B run in between cannot alter later A run)
+       Expected: True
+       Actual:   True
+[PASS] OS command formatting seam (posix '-c 2' vs nt '-n 2')
+       Expected: ['ping -c 2 10.0.0.2', 'ping -n 2 10.0.0.2']
+       Actual:   ['ping -c 2 10.0.0.2', 'ping -n 2 10.0.0.2']
+[PASS] Mutant verification (deliberately polluted state fails repeatability)
+       Expected: True
+       Actual:   True
+======================================================================
+Execution complete in 0.217s
+Overall Result: SUCCESS
+======================================================================
