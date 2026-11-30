@@ -36,11 +36,11 @@ def test_empty_input():
 
 
 def test_command_and_kill():
-    command_thread = Thread("Simon says: review task")
+    command_thread = Thread("Simon says: x")
     kill_thread = Thread("ENDTASK now")
     assert module.process_recent_messages([command_thread, kill_thread]) is False
     assert fake_ezgmail.send.call_args_list[-1].args == (
-        "varshith@example.com", "I am now doing review task", "I am now doing review task"
+        "varshith@example.com", "I am now doing x", "I am now doing x"
     )
     assert fake_ezgmail._trash.call_args_list[-1].args == (command_thread,)
 
@@ -64,22 +64,24 @@ def mutated_process(rec_threads):
     return keep_running
 
 
+def assert_empty_command_is_ignored(process):
+    """Named regression assertion: malformed empty command has no side effects."""
+    fake_ezgmail.send.reset_mock()
+    fake_ezgmail._trash.reset_mock()
+    result = process([Thread("Simon says:")])
+    assert result is True
+    assert fake_ezgmail.send.call_count == 0
+    assert fake_ezgmail._trash.call_count == 0
+
+
 test_empty_input()
 test_command_and_kill()
-fake_ezgmail.send.reset_mock()
-fake_ezgmail._trash.reset_mock()
-edge_thread = Thread("Simon says:")
-original_result = module.process_recent_messages([edge_thread])
-assert original_result is True
-assert fake_ezgmail.send.call_count == 0
-assert fake_ezgmail._trash.call_count == 0
-fake_ezgmail.send.reset_mock()
-fake_ezgmail._trash.reset_mock()
+assert_empty_command_is_ignored(module.process_recent_messages)
 try:
-    mutated_process([edge_thread])
+    assert_empty_command_is_ignored(mutated_process)
 except AssertionError:
-    raise
-assert fake_ezgmail.send.call_count == 1  # mutant diverges: emits empty command
-assert fake_ezgmail._trash.call_count == 1
+    pass
+else:
+    raise AssertionError("temporary empty-command mutant escaped the named regression assertion")
 assert module.process_recent_messages([Thread("ordinary subject")]) is True
-print("2 invariant checks passed; temporary empty-command mutant detected")
+print("3 invariant checks passed; temporary mutant failed the same named assertion")
