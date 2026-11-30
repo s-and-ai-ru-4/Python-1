@@ -1,0 +1,47 @@
+======================================================================
+R25-T043 Focused Check Runner: dec_to_hex.py (independent oracle comparison)
+======================================================================
+Python executable: /Users/rakshitdaksh/Downloads/Python-1/.venv/bin/python3
+Python version:    3.14.6
+Platform:          macOS-27.2.1-arm64-arm-64bit-Mach-O
+Pytest version:    9.2.0
+Git commit:        be476aae2ad288553d33dd2f545bb98f4cc32f52
+Git branch:        R25-T043
+----------------------------------------------------------------------
+[1/2] Running Native Pytest Check...
+Native command:    /Users/rakshitdaksh/Downloads/Python-1/.venv/bin/python3 -m pytest /Users/rakshitdaksh/Downloads/Python-1/test_dec_to_hex.py -v --tb=short
+Tests discovered:  70
+Native test pass:  True
+----------------------------------------------------------------------
+[2/2] Running Programmatic Oracle & Boundary Checks...
+[PASS] Precondition source lines established
+       Expected: True
+       Actual:   True
+[PASS] Smallest valid input (0) returned value
+       Expected: 0x0
+       Actual:   0x0
+[PASS] Smallest valid input mutation isolation
+       Expected: No mutation to caller value or identity
+       Actual:   Input identity and value unmutated
+[PASS] Ordinary input (255) returned value
+       Expected: 0xff
+       Actual:   0xff
+[PASS] Ordinary input mutation isolation
+       Expected: No mutation to caller argument
+       Actual:   Input unmutated
+[PASS] Cross-check against independent oracle (tested 29 values, >= 20 required)
+       Expected: True
+       Actual:   True
+[PASS] Numeric string input conversion equivalence
+       Expected: True
+       Actual:   True
+[PASS] Error contracts (ValueError on non-numeric, TypeError on invalid type)
+       Expected: True
+       Actual:   True
+[PASS] Mocked external I/O execution anchor
+       Expected: 0xff
+       Actual:   0xff
+======================================================================
+Execution complete in 0.238s
+Overall Result: SUCCESS
+======================================================================
