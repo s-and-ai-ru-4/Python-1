@@ -1,0 +1,62 @@
+{
+  "task": "R25-T058",
+  "module": "swap.py",
+  "tool_versions": {
+    "python": "3.14.6",
+    "pytest": "pytest 9.1.1"
+  },
+  "pytest": {
+    "command": "pytest test_swap.py --tb=short",
+    "returncode": 0,
+    "test_count": 5,
+    "output": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.6, pytest-9.1.1, pluggy-1.7.0\nrootdir: /Users/daksh/.gemini/antigravity/scratch/Python-1\nplugins: cov-7.1.0, anyio-4.14.2\ncollected 5 items\n\ntest_swap.py .....                                                       [100%]\n\n============================== 5 passed in 0.05s ==============================="
+  },
+  "fixture_checks": [
+    {
+      "name": "smallest_valid_input",
+      "input": {
+        "x": 0,
+        "y": 0
+      },
+      "precondition": "swap.py lines 35-37 (valid numeric inputs), line 50 (`self.x, self.y = self.y, self.x`)",
+      "expected": {
+        "final_x": 0,
+        "final_y": 0
+      },
+      "actual": {
+        "final_x": 0,
+        "final_y": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "documented_failure_branch",
+      "input": {
+        "x": "",
+        "y": 0
+      },
+      "precondition": "swap.py line 35 (`if not isinstance(x, (int, float)) or not isinstance(y, (float, int)):`), line 36 (`raise ValueError(...)`)",
+      "expected_exception": "Both x and y should be integers.",
+      "actual_exception": "Both x and y should be integers.",
+      "caller_state_preserved": true,
+      "passed": true
+    },
+    {
+      "name": "ordinary_input_after_failure",
+      "input": {
+        "x": 5,
+        "y": 10
+      },
+      "precondition": "swap.py lines 35-37, line 50 (`self.x, self.y = self.y, self.x`)",
+      "expected": {
+        "final_x": 10,
+        "final_y": 5
+      },
+      "actual": {
+        "final_x": 10,
+        "final_y": 5
+      },
+      "passed": true
+    }
+  ]
+}

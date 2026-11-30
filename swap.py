@@ -26,6 +26,11 @@ class Swapper:
         y : int
             The second value to be swapped.
 
+        Raises:
+        ------
+        ValueError:
+            If x or y is not an int or float, raised at line 38:
+            `raise ValueError("Both x and y should be integers.")`.
         """
         if not isinstance(x, (int, float)) or not isinstance(y, (float, int)):
             raise ValueError("Both x and y should be integers.")
@@ -68,12 +73,13 @@ class Swapper:
         self.display_values("After swapping")
 
 
-print("Example 1:")
-swapper1 = Swapper(5, 10)
-swapper1.swap_tuple_unpacking()
-print()
+if __name__ == "__main__":
+    print("Example 1:")
+    swapper1 = Swapper(5, 10)
+    swapper1.swap_tuple_unpacking()
+    print()
 
-print("Example 2:")
-swapper2 = Swapper(100, 200)
-swapper2.swap_temp_variable()
-print()
+    print("Example 2:")
+    swapper2 = Swapper(100, 200)
+    swapper2.swap_temp_variable()
+    print()
