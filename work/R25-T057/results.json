@@ -1,0 +1,58 @@
+{
+  "task": "R25-T057",
+  "module": "Random Password Generator.py",
+  "tool_versions": {
+    "python": "3.14.6",
+    "pytest": "pytest 9.1.1"
+  },
+  "pytest": {
+    "command": "pytest test_random_password_generator.py --tb=short",
+    "returncode": 0,
+    "test_count": 4,
+    "output": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.6, pytest-9.1.1, pluggy-1.7.0\nrootdir: /Users/daksh/.gemini/antigravity/scratch/Python-1\nplugins: cov-7.1.0, anyio-4.14.2\ncollected 4 items\n\ntest_random_password_generator.py ....                                   [100%]\n\n============================== 4 passed in 0.06s ==============================="
+  },
+  "doctest": {
+    "attempted": 13,
+    "failed": 0
+  },
+  "fixture_checks": [
+    {
+      "name": "smallest_valid_input_zero_length",
+      "input": {
+        "length": 0
+      },
+      "precondition": "Random Password Generator.py lines 34-36 (`all = low + upp + num + sym`), line 38 (`random.sample(all, length)`)",
+      "expected_password": "",
+      "expected_length": 0,
+      "actual_password": "",
+      "actual_length": 0,
+      "passed": true
+    },
+    {
+      "name": "smallest_nonempty_input_length_one",
+      "input": {
+        "length": 1,
+        "seed": 42
+      },
+      "precondition": "Random Password Generator.py lines 34-38 with length = 1",
+      "expected_password": "o",
+      "expected_length": 1,
+      "actual_password": "o",
+      "actual_length": 1,
+      "passed": true
+    },
+    {
+      "name": "ordinary_input_length_eight",
+      "input": {
+        "length": 8,
+        "seed": 42
+      },
+      "precondition": "Random Password Generator.py line 37 (`length = 8`), line 38 (`password = ...`), line 39 (`print(password)`)",
+      "expected_password": "odJFCrnR",
+      "expected_stdout": "odJFCrnR\n",
+      "actual_password": "odJFCrnR",
+      "actual_stdout": "odJFCrnR\n",
+      "passed": true
+    }
+  ]
+}
