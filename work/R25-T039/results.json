@@ -1,0 +1,59 @@
+{
+  "function": "addition(num)",
+  "correctness_fixtures": [
+    {
+      "input": 123,
+      "expected": 6,
+      "actual": 6
+    },
+    {
+      "input": -784,
+      "expected": 19,
+      "actual": 19
+    },
+    {
+      "input": 124,
+      "expected": 7,
+      "actual": 7
+    }
+  ],
+  "measurements": [
+    {
+      "decimal_digits": 100,
+      "expected_sum": 422,
+      "actual_sum": 422,
+      "repetitions": 5,
+      "median_ns": 7250,
+      "range_ns": [
+        7084,
+        8041
+      ]
+    },
+    {
+      "decimal_digits": 1000,
+      "expected_sum": 4664,
+      "actual_sum": 4664,
+      "repetitions": 5,
+      "median_ns": 387709,
+      "range_ns": [
+        387500,
+        393083
+      ]
+    },
+    {
+      "decimal_digits": 10000,
+      "expected_sum": 44879,
+      "actual_sum": 44879,
+      "repetitions": 5,
+      "median_ns": 35238917,
+      "range_ns": [
+        35205417,
+        35701416
+      ]
+    }
+  ],
+  "seed": 2601010379,
+  "python": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "measurement_note": "Function call only; process startup, import, input generation, correctness checks, and output excluded."
+}
