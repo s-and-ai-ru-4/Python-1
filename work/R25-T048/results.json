@@ -1,0 +1,64 @@
+{
+  "task": "R25-T048",
+  "module": "Secret message generator GUI by tkinter.py",
+  "tool_versions": {
+    "python": "3.14.6",
+    "pytest": "pytest 9.2.0"
+  },
+  "pytest": {
+    "command": "pytest test_secret_message_gui.py --tb=short",
+    "returncode": 0,
+    "test_count": 3,
+    "output": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.6, pytest-9.2.0, pluggy-1.7.0\nrootdir: /Users/priyumdeb/Documents/excellence/sai-project-python-1/Python-1\nplugins: platformdirs-4.14.5, asyncio-1.4.1, anyio-4.14.1\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollected 3 items\n\ntest_secret_message_gui.py ...                                           [100%]\n\n=============================== warnings summary ===============================\n../../../../../../Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/anyio/pytest_plugin.py:14\n  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n========================= 3 passed, 1 warning in 0.02s =========================\n\n/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/pytest_asyncio/plugin.py:300: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the \"fixture\" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\"\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+  },
+  "fixture_checks": [
+    {
+      "name": "smallest_valid_input",
+      "input": "",
+      "precondition": "Secret message generator GUI by tkinter.py line 65 (`data1 = name1.get()`), line 122 (`for x in data1:` 0 iterations)",
+      "expected": {
+        "return": null,
+        "name1": "",
+        "result1": "SECRET MESSAGE IS:-\n"
+      },
+      "actual": {
+        "return": null,
+        "name1": "",
+        "result1": "SECRET MESSAGE IS:-\n"
+      },
+      "passed": true
+    },
+    {
+      "name": "failure_branch_unsupported_char",
+      "input": "1",
+      "precondition": "Secret message generator GUI by tkinter.py line 123 (`lol1 = lol1 + codes[x]`)",
+      "expected": {
+        "exception": "KeyError('1')",
+        "name1": "1",
+        "result1": "PRIOR"
+      },
+      "actual": {
+        "exception": "KeyError(KeyError('1'))",
+        "name1": "1",
+        "result1": "PRIOR"
+      },
+      "passed": true
+    },
+    {
+      "name": "ordinary_input_after_failure",
+      "input": "abc",
+      "precondition": "Secret message generator GUI by tkinter.py lines 66-120 (`codes`), lines 122-126",
+      "expected": {
+        "return": null,
+        "name1": "",
+        "result1": "SECRET MESSAGE IS:-\nzab"
+      },
+      "actual": {
+        "return": null,
+        "name1": "",
+        "result1": "SECRET MESSAGE IS:-\nzab"
+      },
+      "passed": true
+    }
+  ]
+}
