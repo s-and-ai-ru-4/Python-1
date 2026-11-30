@@ -1,0 +1,156 @@
+{
+  "task": "R25-T041",
+  "student": "Rakshit Daksh (2601010279)",
+  "item": "solution to euler project problem 10.py",
+  "timestamp": "2026-11-30 06:51:43 UTC",
+  "duration_seconds": 0.359,
+  "overall_success": true,
+  "native_check": {
+    "command": "/Users/rakshitdaksh/Downloads/Python-1/.venv/bin/python3 -m pytest /Users/rakshitdaksh/Downloads/Python-1/test_solution_to_euler_project_problem_10.py -v --tb=short",
+    "test_count": 14,
+    "passed": true
+  },
+  "tool_versions": {
+    "python": "3.14.6 (v3.14.6:c63aec69bd5, Jun 10 2026, 08:07:54) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "executable": "/Users/rakshitdaksh/Downloads/Python-1/.venv/bin/python3",
+    "pytest": "9.2.0",
+    "git_commit": "be476aae2ad288553d33dd2f545bb98f4cc32f52",
+    "git_branch": "R25-T041"
+  },
+  "contract_checks": [
+    {
+      "check": "Precondition source lines established",
+      "preconditions": [
+        {
+          "source_line": 8,
+          "precondition": "Positive numbers only range limitation"
+        },
+        {
+          "source_line": 13,
+          "precondition": "Function signature solution(n: int = 2000000) -> int"
+        },
+        {
+          "source_line": 14,
+          "precondition": "Sum of all primes strictly below n using Sieve of Eratosthenes"
+        },
+        {
+          "source_line": 59,
+          "precondition": "Sieve allocation size n + 1 requiring n >= 0"
+        },
+        {
+          "source_line": 69,
+          "precondition": "Iterate strictly below n (range(n)) for prime accumulation"
+        }
+      ],
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "Smallest valid input returned value",
+      "input": 2,
+      "expected": 0,
+      "actual": 0,
+      "passed": true,
+      "source_precondition_line": 8
+    },
+    {
+      "check": "Smallest valid input mutation isolation",
+      "expected": "No mutation to caller arguments or module namespace",
+      "actual": "Namespace identical, argument unchanged",
+      "passed": true
+    },
+    {
+      "check": "Ordinary input (n=10) returned value",
+      "input": 10,
+      "expected": 17,
+      "actual": 17,
+      "passed": true,
+      "source_precondition_line": 13
+    },
+    {
+      "check": "Ordinary input (n=7) returned value",
+      "input": 7,
+      "expected": 10,
+      "actual": 10,
+      "passed": true,
+      "source_precondition_line": 14
+    },
+    {
+      "check": "Ordinary input mutation isolation",
+      "expected": "No mutation to input object identity",
+      "actual": "Input identity unmutated",
+      "passed": true
+    },
+    {
+      "check": "Domain boundary (n=3) returned value",
+      "input": 3,
+      "expected": 2,
+      "actual": 2,
+      "passed": true,
+      "source_precondition_line": 14
+    },
+    {
+      "check": "Repeated-value boundary (idempotence without state drift)",
+      "input": "n=10 evaluated 5 times sequentially",
+      "expected": [
+        17,
+        17,
+        17,
+        17,
+        17
+      ],
+      "actual": [
+        17,
+        17,
+        17,
+        17,
+        17
+      ],
+      "passed": true
+    },
+    {
+      "check": "Default parameter Project Euler Problem 10 target",
+      "input": "n=2000000 (default)",
+      "expected": 142913828922,
+      "actual": 142913828922,
+      "passed": true,
+      "source_precondition_line": 13
+    },
+    {
+      "check": "Backward compatible alias prime_sum",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "Precondition TypeError on float",
+      "input": 7.1,
+      "expected": "TypeError: 'float' object cannot be interpreted as an integer",
+      "actual": "Raised expected TypeError",
+      "passed": true
+    },
+    {
+      "check": "Precondition TypeError on string",
+      "input": "seven",
+      "expected": "TypeError: can only concatenate str",
+      "actual": "Raised expected TypeError",
+      "passed": true
+    },
+    {
+      "check": "Precondition IndexError on negative input",
+      "input": -7,
+      "expected": "IndexError: list assignment index out of range",
+      "actual": "Raised expected IndexError",
+      "passed": true
+    },
+    {
+      "check": "Mocked external I/O execution",
+      "input": "Mocked stdin '10\\n'",
+      "expected": "Output '17'",
+      "actual": "Output '17'",
+      "passed": true
+    }
+  ]
+}

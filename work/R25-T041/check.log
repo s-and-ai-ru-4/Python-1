@@ -1,0 +1,62 @@
+======================================================================
+R25-T041 Focused Check Runner: solution to euler project problem 10.py
+======================================================================
+Python executable: /Users/rakshitdaksh/Downloads/Python-1/.venv/bin/python3
+Python version:    3.14.6
+Platform:          macOS-27.2.1-arm64-arm-64bit-Mach-O
+Pytest version:    9.2.0
+Git commit:        be476aae2ad288553d33dd2f545bb98f4cc32f52
+Git branch:        R25-T041
+----------------------------------------------------------------------
+[1/2] Running Native Pytest Check...
+Native command:    /Users/rakshitdaksh/Downloads/Python-1/.venv/bin/python3 -m pytest /Users/rakshitdaksh/Downloads/Python-1/test_solution_to_euler_project_problem_10.py -v --tb=short
+Tests discovered:  14
+Native test pass:  True
+----------------------------------------------------------------------
+[2/2] Running Programmatic Contract Regression Checks...
+[PASS] Precondition source lines established
+       Expected: True
+       Actual:   True
+[PASS] Smallest valid input returned value
+       Expected: 0
+       Actual:   0
+[PASS] Smallest valid input mutation isolation
+       Expected: No mutation to caller arguments or module namespace
+       Actual:   Namespace identical, argument unchanged
+[PASS] Ordinary input (n=10) returned value
+       Expected: 17
+       Actual:   17
+[PASS] Ordinary input (n=7) returned value
+       Expected: 10
+       Actual:   10
+[PASS] Ordinary input mutation isolation
+       Expected: No mutation to input object identity
+       Actual:   Input identity unmutated
+[PASS] Domain boundary (n=3) returned value
+       Expected: 2
+       Actual:   2
+[PASS] Repeated-value boundary (idempotence without state drift)
+       Expected: [17, 17, 17, 17, 17]
+       Actual:   [17, 17, 17, 17, 17]
+[PASS] Default parameter Project Euler Problem 10 target
+       Expected: 142913828922
+       Actual:   142913828922
+[PASS] Backward compatible alias prime_sum
+       Expected: True
+       Actual:   True
+[PASS] Precondition TypeError on float
+       Expected: TypeError: 'float' object cannot be interpreted as an integer
+       Actual:   Raised expected TypeError
+[PASS] Precondition TypeError on string
+       Expected: TypeError: can only concatenate str
+       Actual:   Raised expected TypeError
+[PASS] Precondition IndexError on negative input
+       Expected: IndexError: list assignment index out of range
+       Actual:   Raised expected IndexError
+[PASS] Mocked external I/O execution
+       Expected: Output '17'
+       Actual:   Output '17'
+======================================================================
+Execution complete in 0.359s
+Overall Result: SUCCESS
+======================================================================
