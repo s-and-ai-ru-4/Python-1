@@ -1,0 +1,95 @@
+{
+  "task": "R25-T049",
+  "module": "totaldigits.py",
+  "tool_versions": {
+    "python": "3.14.6",
+    "pytest": "pytest 9.2.0"
+  },
+  "pytest": {
+    "command": "pytest test_totaldigits.py --tb=short",
+    "returncode": 0,
+    "test_count": 3,
+    "output": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.6, pytest-9.2.0, pluggy-1.7.0\nrootdir: /Users/priyumdeb/Documents/excellence/sai-project-python-1/Python-1\nplugins: platformdirs-4.14.5, asyncio-1.4.1, anyio-4.14.1\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollected 3 items\n\ntest_totaldigits.py ...                                                  [100%]\n\n=============================== warnings summary ===============================\n../../../../../../Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/anyio/pytest_plugin.py:14\n  /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n========================= 3 passed, 1 warning in 0.02s =========================\n\n/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/pytest_asyncio/plugin.py:300: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the \"fixture\" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\"\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+  },
+  "fixture_checks": [
+    {
+      "name": "smallest_valid_input",
+      "input": "0",
+      "precondition": "totaldigits.py line 3 (`N = int(input(...))`), line 4 (`count = len(str(N))`), line 6 (`print(count)`)",
+      "expected_n": 0,
+      "expected_count": 1,
+      "expected_stdout": "1\n",
+      "actual_n": 0,
+      "actual_count": 1,
+      "actual_stdout": "1\n",
+      "passed": true
+    },
+    {
+      "name": "ordinary_input",
+      "input": "0012345",
+      "precondition": "totaldigits.py line 3 (`int(...)` strips leading zeros), line 4 (`count = len(str(N))`), line 6 (`print(count)`)",
+      "expected_n": 12345,
+      "expected_count": 5,
+      "expected_stdout": "5\n",
+      "actual_n": 12345,
+      "actual_count": 5,
+      "actual_stdout": "5\n",
+      "passed": true
+    }
+  ],
+  "complexity_experiment": {
+    "input_size_variable": "d (number of decimal digits of N)",
+    "seed": 42,
+    "isolated_operation": "len(str(N)) excluding input(), int(), print(), and startup",
+    "measurements": [
+      {
+        "digit_count_d": 500,
+        "repetitions": 5,
+        "timings_ns": [
+          2166,
+          2083,
+          1791,
+          1875,
+          1750
+        ],
+        "median_ns": 1875,
+        "min_ns": 1750,
+        "max_ns": 2166,
+        "range_ns": 416,
+        "all_correct": true
+      },
+      {
+        "digit_count_d": 1000,
+        "repetitions": 5,
+        "timings_ns": [
+          7000,
+          6959,
+          7041,
+          6833,
+          6875
+        ],
+        "median_ns": 6959,
+        "min_ns": 6833,
+        "max_ns": 7041,
+        "range_ns": 208,
+        "all_correct": true
+      },
+      {
+        "digit_count_d": 2000,
+        "repetitions": 5,
+        "timings_ns": [
+          29458,
+          29417,
+          29333,
+          29500,
+          29375
+        ],
+        "median_ns": 29417,
+        "min_ns": 29333,
+        "max_ns": 29500,
+        "range_ns": 167,
+        "all_correct": true
+      }
+    ]
+  }
+}
