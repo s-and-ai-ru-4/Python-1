@@ -1,0 +1,44 @@
+======================================================================
+R25-T044 Focused Check Runner: personal_translator.py (invariant testing)
+======================================================================
+Python executable: /Users/rakshitdaksh/Downloads/Python-1/.venv/bin/python
+Python version:    3.14.6
+Platform:          macOS-27.2.1-arm64-arm-64bit-Mach-O
+Pytest version:    9.2.0
+Git commit:        be476aae2ad288553d33dd2f545bb98f4cc32f52
+Git branch:        R25-T044
+----------------------------------------------------------------------
+[1/2] Running Native Pytest Check...
+Native command:    /Users/rakshitdaksh/Downloads/Python-1/.venv/bin/python -m pytest /Users/rakshitdaksh/Downloads/Python-1/test_personal_translator.py -v --tb=short
+Tests discovered:  108
+Native test pass:  True
+----------------------------------------------------------------------
+[2/2] Running Programmatic Invariant & Property Checks...
+[PASS] Precondition source lines verification
+       Expected: True
+       Actual:   True
+[PASS] Smallest valid input returned value and type
+       Expected: ''
+       Actual:   ''
+[PASS] Smallest valid input mutation isolation
+       Expected: 
+       Actual:   
+[PASS] Ordinary input returned value and type (Line 56 anchor)
+       Expected: 'I am fine'
+       Actual:   'I am fine'
+[PASS] Ordinary input mutation isolation
+       Expected: I am fine
+       Actual:   I am fine
+[PASS] Property invariant test across 100 bounded valid cases (seed=42)
+       Expected: True
+       Actual:   True
+[PASS] Controlled foreign translation contract
+       Expected: True
+       Actual:   True
+[PASS] Mutant verification (deliberately broken invariant fails check)
+       Expected: True
+       Actual:   True
+======================================================================
+Execution complete in 0.243s
+Overall Result: SUCCESS
+======================================================================
