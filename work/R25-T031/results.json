@@ -1,0 +1,78 @@
+{
+  "task": "R25-T031",
+  "target_module": "recursive-fibonacci.py",
+  "target_symbol": "fib",
+  "command": "/opt/homebrew/opt/python@3.15/bin/python3.15 -m unittest discover -s /Users/gaurav/Desktop/SAI_Project/Python-1 -p test_recursive_fibonacci.py -v",
+  "returncode": 0,
+  "test_count": 6,
+  "tool_versions": {
+    "python": "3.15.0",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+  },
+  "fixture_results": [
+    {
+      "input": 0,
+      "expected": 0,
+      "actual": 0,
+      "match": true,
+      "category": "smallest_supported"
+    },
+    {
+      "input": 1,
+      "expected": 1,
+      "actual": 1,
+      "match": true,
+      "category": "repeated_value_boundary"
+    },
+    {
+      "input": 2,
+      "expected": 1,
+      "actual": 1,
+      "match": true,
+      "category": "repeated_value_boundary"
+    },
+    {
+      "input": 5,
+      "expected": 5,
+      "actual": 5,
+      "match": true,
+      "category": "ordinary"
+    },
+    {
+      "input": 10,
+      "expected": 55,
+      "actual": 55,
+      "match": true,
+      "category": "ordinary"
+    }
+  ],
+  "mutation_check": {
+    "before_globals": [
+      "__builtins__",
+      "__doc__",
+      "__file__",
+      "__loader__",
+      "__name__",
+      "__package__",
+      "__spec__",
+      "fib"
+    ],
+    "after_globals": [
+      "__builtins__",
+      "__doc__",
+      "__file__",
+      "__loader__",
+      "__name__",
+      "__package__",
+      "__spec__",
+      "fib"
+    ],
+    "mutated": false
+  },
+  "io_mock_check": {
+    "print_called": false,
+    "input_called": false,
+    "stdout": ""
+  },
+  "status": "passed"
+}
