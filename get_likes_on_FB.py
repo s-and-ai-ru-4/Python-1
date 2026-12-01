@@ -2,51 +2,61 @@ from __future__ import print_function
 
 import json
 import sys
-import urllib
+import urllib.request
 
-accessToken = "TOKENVALUE"  # YOUR ACCESS TOKEN GETS INSERTED HERE
-userId = sys.argv[1]  # USERID
-limit = 100
 
-url = (
-    "https://graph.facebook.com/"
-    + userId
-    + "/posts?access_token="
-    + accessToken
-    + "&limit="
-    + str(limit)
-)  # FB Link
-data = json.load(urllib.urlopen(url))
-id = 0
+def fetch_posts(url: str):
+    """Default network fetcher using urllib.request.urlopen."""
+    return urllib.request.urlopen(url)
 
-print(str(id))
 
-for item in data["data"]:
-    time = item["created_time"][11:19]
-    date = item["created_time"][5:10]
-    year = item["created_time"][0:4]
+def get_likes_on_fb(
+    user_id: str,
+    access_token: str = "TOKENVALUE",
+    limit: int = 100,
+    fetcher=None,
+) -> list[dict]:
+    """Fetch and summarize Facebook post likes and shares for `user_id`.
 
-if "shares" in item:
-    num_share = item["shares"]["count"]
-else:
-    num_share = 0
-if "likes" in item:
-    num_like = item["likes"]["count"]
-else:
-    num_like = 0
+    Dependencies:
+    - `fetcher`: callable(url) -> file-like JSON response (defaults to `fetch_posts`).
+    """
+    if fetcher is None:
+        fetcher = fetch_posts
+    url = (
+        "https://graph.facebook.com/"
+        + user_id
+        + "/posts?access_token="
+        + access_token
+        + "&limit="
+        + str(limit)
+    )
+    with fetcher(url) as resp:
+        data = json.load(resp)
 
-id += 1
+    results = []
+    for idx, item in enumerate(data.get("data", []), start=1):
+        created = item["created_time"]
+        num_share = item["shares"]["count"] if "shares" in item else 0
+        num_like = item["likes"]["count"] if "likes" in item else 0
+        results.append(
+            {
+                "id": idx,
+                "time": created[11:19],
+                "date": created[5:10],
+                "year": created[0:4],
+                "shares": num_share,
+                "likes": num_like,
+            }
+        )
+    return results
 
-print(
-    str(id)
-    + "\t"
-    + time.encode("utf-8")
-    + "\t"
-    + date.encode("utf-8")
-    + "\t"
-    + year.encode("utf-8")
-    + "\t"
-    + str(num_share)
-    + "\t"
-    + str(num_like)
-)
+
+if __name__ == "__main__":
+    userId = sys.argv[1]  # USERID
+    rows = get_likes_on_fb(userId)
+    print("0")
+    for row in rows:
+        print(
+            f"{row['id']}\t{row['time']}\t{row['date']}\t{row['year']}\t{row['shares']}\t{row['likes']}"
+        )
