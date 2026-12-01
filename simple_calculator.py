@@ -23,7 +23,15 @@ either input.
 
 
 def add(x: float, y: float) -> float:
-    """Return the sum of x and y."""
+    """Return the sum of x and y without mutating inputs.
+
+    Decisive transition: evaluates ``x + y`` directly and returns the resulting sum.
+
+    >>> add(2, 3)
+    5
+    >>> add(2, 4)
+    6
+    """
     return x + y
 
 
