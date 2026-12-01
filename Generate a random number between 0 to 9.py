@@ -1,5 +1,9 @@
 # Program to generate a random number between 0 and 9
-"""Print one uniformly selected integer from the inclusive range 0 through 9."""
+"""Generate a uniformly selected integer from 0 through 9.
+
+Importing this module intentionally produces no printed result; running it as a
+script prints one result through the guarded command-line entry point.
+"""
 
 import random
 
