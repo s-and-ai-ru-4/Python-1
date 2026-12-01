@@ -1,0 +1,55 @@
+{
+  "task": "R25-T031",
+  "module": "recursive-fibonacci.py",
+  "symbol": "fib",
+  "tool_versions": {
+    "python": "3.15.0",
+    "git": "git version 2.55.0"
+  },
+  "fixture_results": [
+    {
+      "input": 0,
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "input": 1,
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "input": 2,
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "input": 5,
+      "expected": 5,
+      "actual": 5,
+      "passed": true
+    },
+    {
+      "input": 10,
+      "expected": 55,
+      "actual": 55,
+      "passed": true
+    }
+  ],
+  "purity_check": {
+    "input": 10,
+    "first_call": 55,
+    "second_call": 55,
+    "passed": true
+  },
+  "native_check": {
+    "command": "/opt/homebrew/opt/python@3.15/bin/python3.15 -m unittest /Users/gaurav/.gemini/antigravity/scratch/Python-1/tests/test_recursive_fibonacci.py -v",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "test_no_observable_mutation_or_io (tests.test_recursive_fibonacci.TestRecursiveFibonacci.test_no_observable_mutation_or_io) ... ok\ntest_ordinary_fixture_inputs (tests.test_recursive_fibonacci.TestRecursiveFibonacci.test_ordinary_fixture_inputs) ... ok\ntest_repeated_value_boundary (tests.test_recursive_fibonacci.TestRecursiveFibonacci.test_repeated_value_boundary) ... ok\ntest_smallest_supported_inputs (tests.test_recursive_fibonacci.TestRecursiveFibonacci.test_smallest_supported_inputs) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n",
+    "passed": true
+  },
+  "overall_passed": true
+}
