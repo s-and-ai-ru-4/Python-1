@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Check generator boundary values, source preconditions, and native unittest suite."""
+"""Check the absent-output import path, generator bounds, and unittest suite."""
+import contextlib
 import importlib.util
+import io
 import json
 import platform
 import re
@@ -15,17 +17,43 @@ source = REPO_ROOT / "Generate a random number between 0 to 9.py"
 spec = importlib.util.spec_from_file_location("random_number", source)
 module = importlib.util.module_from_spec(spec)
 assert spec.loader is not None
-spec.loader.exec_module(module)
+import_output = io.StringIO()
+with contextlib.redirect_stdout(import_output):
+    spec.loader.exec_module(module)
 
 source_lines = source.read_text(encoding="utf-8").splitlines()
 precondition_line = next(
     idx for idx, text in enumerate(source_lines, start=1) if "random.randint(0, 9)" in text
 )
 assert "random.randint(0, 9)" in source_lines[precondition_line - 1]
+empty_output_line = next(
+    idx for idx, text in enumerate(source_lines, start=1) if 'if __name__ == "__main__":' in text
+)
+assert 'if __name__ == "__main__":' in source_lines[empty_output_line - 1]
 
-# The named source line delegates to randint(0, 9), whose inclusive bounds permit
-# 0 and 9; the total zero-argument contract has no failure or absent-result branch.
-results = []
+# Importing follows the absent-output path at the guarded CLI line. The normal
+# generator call immediately afterward must still succeed.
+assert import_output.getvalue() == ""
+results = [{
+    "case": "module_import_has_no_generated_output",
+    "source_line": empty_output_line,
+    "expected": "",
+    "actual": import_output.getvalue(),
+}]
+with patch.object(module.random, "randint", return_value=4) as randint:
+    actual_after_empty = module.generate_number()
+    assert actual_after_empty == 4
+    randint.assert_called_once_with(0, 9)
+    results.append({
+        "case": "ordinary_call_after_empty_import_output",
+        "source_line": precondition_line,
+        "mock_randint": 4,
+        "expected": 4,
+        "actual": actual_after_empty,
+    })
+
+# The generator return statement delegates to randint(0, 9), whose inclusive
+# bounds permit the smallest and largest results, 0 and 9.
 with patch.object(module.random, "randint", return_value=0) as randint:
     actual_low = module.generate_number()
     assert actual_low == 0
@@ -38,12 +66,11 @@ with patch.object(module.random, "randint", return_value=9) as randint:
     randint.assert_called_once_with(0, 9)
     results.append({"case": "upper_boundary", "mock_randint": 9, "expected": 9, "actual": actual_high})
 
-# Ordinary success after the boundary result confirms calls remain usable.
 with patch.object(module.random, "randint", return_value=4) as randint:
     actual_ord = module.generate_number()
     assert actual_ord == 4
     randint.assert_called_once_with(0, 9)
-    results.append({"case": "ordinary_post_boundary", "mock_randint": 4, "expected": 4, "actual": actual_ord})
+    results.append({"case": "ordinary_call", "mock_randint": 4, "expected": 4, "actual": actual_ord})
 
 cmd = [sys.executable, "-m", "unittest", "test_generate_random_number.py", "-v"]
 proc = subprocess.run(cmd, cwd=str(REPO_ROOT), text=True, capture_output=True)
@@ -59,6 +86,9 @@ evidence = {
     "target": "Generate a random number between 0 to 9.py",
     "precondition_source_line": precondition_line,
     "precondition_statement": source_lines[precondition_line - 1].strip(),
+    "absent_output_source_line": empty_output_line,
+    "absent_output_statement": source_lines[empty_output_line - 1].strip(),
+    "absent_output_case": "import emits no generated number; a normal call succeeds afterward",
     "contract_type": "total zero-argument function over [0, 9]",
     "checks": results,
     "native_tests": {
