@@ -1,0 +1,46 @@
+{
+  "task": "R25-T040",
+  "target": "automail.py",
+  "precondition_source_lines": {
+    "command_guard": 21,
+    "sender_match_guard": 24,
+    "endtask_guard": 30
+  },
+  "invariant_checks": [
+    {
+      "case": "smallest_valid_empty_batch",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "case": "ordinary_command_and_kill",
+      "expected": {
+        "keep_running": false,
+        "reply": "I am now doing x"
+      },
+      "actual": {
+        "keep_running": false,
+        "reply": "I am now doing x"
+      }
+    },
+    {
+      "case": "fresh_equivalent_inputs",
+      "expected_equal": true,
+      "actual_equal": true
+    }
+  ],
+  "mutant_check": {
+    "assertion": "assert_empty_command_is_ignored",
+    "original_passed": true,
+    "mutant_caught": true
+  },
+  "native_tests": {
+    "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m unittest test_automail.py -v",
+    "test_count": 4,
+    "returncode": 0
+  },
+  "tool_versions": {
+    "python": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+  }
+}

@@ -1,8 +1,9 @@
 # R25-T040 evidence
 
-- Source before change: importing `automail.py` immediately polls Gmail forever, sends replies, trashes threads, and sleeps. It iterates by numeric index and assumes every subject has at least two words. Function input/output contract and mutation are implicit; network/account effects are provided by `ezgmail`.
-- The refactor separates one poll batch into `process_recent_messages()` and keeps polling in a guarded `main()`. The test replaces `ezgmail` with mocks, so no Gmail access occurs.
-- Invariants checked: empty batch leaves send/trash counts zero and returns `True`; smallest valid command `"Simon says: x"` sends the exact `"I am now doing x"` reply and trashes only its thread; ENDTASK returns `False`; ordinary subjects remain safe.
-- Temporary mutant: remove the semantic requirement that a Simon command contain at least one command word (accept `"Simon says:"`). The same named `assert_empty_command_is_ignored` assertion passes on production code and fails on the mutant because it sends and trashes. The mutant exists only in this runner, not production code.
-- Command: `python3 work/R25-T040/check.py`; result: 3 invariant groups passed and the same named assertion rejected the mutant.
-- Runtime: Python 3.14.7; `ezgmail` replaced with a local mock and no network or account actions performed.
+- Source before change: importing `automail.py` immediately polls Gmail forever, sends replies, trashes threads, and sleeps, using index iteration and assuming every subject has at least two words.
+- Refactor: extracted `process_recent_messages(rec_threads)` and kept the polling loop inside `main()` under `if __name__ == "__main__":`, with a comment documenting the protected `len(subject_words) >= 3` guard.
+- Source preconditions: `len(subject_words) >= 3 and subject_words[:2] == ["Simon", "says:"]` (line 21), `if match is None:` (line 24), `subject_words[0] == "ENDTASK"` (line 30).
+- Invariants checked: smallest valid input `[]` returns `True` with 0 sends/trashes and unmutated list; ordinary `"Simon says: x"` + `"ENDTASK now"` returns `False`, sends `"I am now doing x"`, and trashes only the command thread; fresh equivalent inputs produce identical results and call sequences.
+- Temporary mutant proof: mutating `len(words) >= 3` to `len(words) >= 2` in `check.py`'s in-memory mutant causes `assert_empty_command_is_ignored` (`[Thread("Simon says:")]`) to fail because it sends an empty reply and trashes the thread, whereas production `process_recent_messages` passes. No mutant exists in `automail.py`.
+- Normal test suite: added `test_automail.py` (`python3 -m unittest test_automail.py -v`, 4 tests passed with `ezgmail` mocked).
+- Runner command: `python3 work/R25-T040/check.py` (3 invariant checks + 4 unittest cases passed; saved to `work/R25-T040/results.json`).

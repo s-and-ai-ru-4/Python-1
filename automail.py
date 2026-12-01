@@ -16,6 +16,8 @@ def process_recent_messages(rec_threads):
     for thread in rec_threads:
         subject_words = thread.messages[0].subject.split(" ")
         sender = thread.messages[0].sender
+        # Protected condition: require >= 3 words so "Simon says:" with no command
+        # payload does not send an empty reply or trash the thread.
         if len(subject_words) >= 3 and subject_words[:2] == ["Simon", "says:"]:
             command = subject_words[2:]
             match = sender_pattern.search(sender)
