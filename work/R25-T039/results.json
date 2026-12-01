@@ -1,0 +1,95 @@
+{
+  "task": "R25-T039",
+  "target": "Sum of digits of a number.py",
+  "input_size_variable": "d (decimal digit count)",
+  "correctness_fixtures": [
+    {
+      "input": 123,
+      "expected": 6,
+      "actual": 6
+    },
+    {
+      "input": -784,
+      "expected": 19,
+      "actual": 19
+    },
+    {
+      "input": 124,
+      "expected": 7,
+      "actual": 7
+    }
+  ],
+  "get_integer_checks": [
+    {
+      "mock_input": "0",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "mock_input": "123",
+      "expected": 123,
+      "actual": 123
+    }
+  ],
+  "measurements": [
+    {
+      "decimal_digits": 100,
+      "expected_sum_last_sample": 454,
+      "actual_sum_last_sample": 454,
+      "repetitions": 5,
+      "addition_median_ns": 7250,
+      "addition_range_ns": [
+        7125,
+        9625
+      ],
+      "get_integer_median_ns": 4084,
+      "get_integer_range_ns": [
+        2875,
+        5834
+      ]
+    },
+    {
+      "decimal_digits": 1000,
+      "expected_sum_last_sample": 4322,
+      "actual_sum_last_sample": 4322,
+      "repetitions": 5,
+      "addition_median_ns": 357625,
+      "addition_range_ns": [
+        351584,
+        360584
+      ],
+      "get_integer_median_ns": 7708,
+      "get_integer_range_ns": [
+        7125,
+        8084
+      ]
+    },
+    {
+      "decimal_digits": 10000,
+      "expected_sum_last_sample": 44601,
+      "actual_sum_last_sample": 44601,
+      "repetitions": 5,
+      "addition_median_ns": 38228458,
+      "addition_range_ns": [
+        37921500,
+        38640542
+      ],
+      "get_integer_median_ns": 260542,
+      "get_integer_range_ns": [
+        251000,
+        267000
+      ]
+    }
+  ],
+  "native_tests": {
+    "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m unittest test_sum_of_digits.py -v",
+    "test_count": 4,
+    "returncode": 0
+  },
+  "seed": 2601010379,
+  "tool_versions": {
+    "python": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+  },
+  "measurement_note": "Timed intervals cover addition(value) and get_integer() with mocked input(); startup, import, input generation, correctness checks, and reporting stay outside timed intervals."
+}
