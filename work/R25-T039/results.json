@@ -1,5 +1,7 @@
 {
-  "function": "addition(num)",
+  "task": "R25-T039",
+  "target": "Sum of digits of a number.py",
+  "input_size_variable": "d (decimal digit count)",
   "correctness_fixtures": [
     {
       "input": 123,
@@ -17,43 +19,77 @@
       "actual": 7
     }
   ],
+  "get_integer_checks": [
+    {
+      "mock_input": "0",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "mock_input": "123",
+      "expected": 123,
+      "actual": 123
+    }
+  ],
   "measurements": [
     {
       "decimal_digits": 100,
-      "expected_sum": 422,
-      "actual_sum": 422,
+      "expected_sum_last_sample": 454,
+      "actual_sum_last_sample": 454,
       "repetitions": 5,
-      "median_ns": 7250,
-      "range_ns": [
-        7084,
-        8041
+      "addition_median_ns": 7333,
+      "addition_range_ns": [
+        7041,
+        8750
+      ],
+      "get_integer_median_ns": 4208,
+      "get_integer_range_ns": [
+        2958,
+        5625
       ]
     },
     {
       "decimal_digits": 1000,
-      "expected_sum": 4664,
-      "actual_sum": 4664,
+      "expected_sum_last_sample": 4322,
+      "actual_sum_last_sample": 4322,
       "repetitions": 5,
-      "median_ns": 387709,
-      "range_ns": [
-        387500,
-        393083
+      "addition_median_ns": 344541,
+      "addition_range_ns": [
+        341334,
+        352750
+      ],
+      "get_integer_median_ns": 7000,
+      "get_integer_range_ns": [
+        6542,
+        7916
       ]
     },
     {
       "decimal_digits": 10000,
-      "expected_sum": 44879,
-      "actual_sum": 44879,
+      "expected_sum_last_sample": 44601,
+      "actual_sum_last_sample": 44601,
       "repetitions": 5,
-      "median_ns": 35238917,
-      "range_ns": [
-        35205417,
-        35701416
+      "addition_median_ns": 35943250,
+      "addition_range_ns": [
+        35918833,
+        36124792
+      ],
+      "get_integer_median_ns": 245042,
+      "get_integer_range_ns": [
+        232791,
+        258917
       ]
     }
   ],
+  "native_tests": {
+    "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m unittest test_sum_of_digits.py -v",
+    "test_count": 4,
+    "returncode": 0
+  },
   "seed": 2601010379,
-  "python": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
-  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
-  "measurement_note": "Function call only; process startup, import, input generation, correctness checks, and output excluded."
+  "tool_versions": {
+    "python": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+  },
+  "measurement_note": "Timed intervals cover addition(value) and get_integer() with mocked input(); startup, import, input generation, correctness checks, and reporting stay outside timed intervals."
 }
