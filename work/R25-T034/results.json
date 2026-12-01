@@ -1,0 +1,15 @@
+{
+  "task": "R25-T034",
+  "target_module": "new_pattern.py",
+  "target_symbol": "main",
+  "command": "/opt/homebrew/opt/python@3.15/bin/python3.15 -m unittest discover -s /Users/gaurav/Desktop/SAI_Project/Python-1 -p test_new_pattern.py -v",
+  "returncode": 0,
+  "test_count": 2,
+  "seed": 42,
+  "bounded_cases_count": 100,
+  "tool_versions": {
+    "python": "3.15.0",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+  },
+  "status": "passed"
+}

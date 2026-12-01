@@ -1,5 +1,10 @@
 def main():
-    """Main function that gets user input and calls the pattern generation function."""
+    """Main function that gets user input and calls the pattern generation function.
+
+    Invariant: for any non-negative integer `lines`, `pattern(lines)` returns
+    `""` when `lines == 0`, or `lines` newline-separated rows where row `k`
+    (0-indexed) has `lines - k` `@` chars, 4 spaces, and `k + 1` `$` chars.
+    """
     try:
         lines = int(input("Enter number of lines: "))
         if lines < 0:
