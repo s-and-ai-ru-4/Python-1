@@ -41,6 +41,10 @@ def get_players(n: int) -> List[str]:
         >>> builtins.input = lambda prompt="": next(inputs)
         >>> get_players(2)
         ['Alice', 'Bob']
+
+    Representative result:
+        For `n = 1` with input `"Alice"`, `get_players(1)` consumes one
+        prompted line and returns `["Alice"]` in input order.
     """
     return [input("Enter name of player: ") for _ in range(n)]
 

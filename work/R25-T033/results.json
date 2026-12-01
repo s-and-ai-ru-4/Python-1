@@ -1,0 +1,74 @@
+{
+  "task": "R25-T033",
+  "target_module": "RandomNumberGame.py",
+  "target_symbol": "get_players",
+  "command": "/opt/homebrew/opt/python@3.15/bin/python3.15 -m unittest discover -s /Users/gaurav/Desktop/SAI_Project/Python-1 -p test_RandomNumberGame.py -v",
+  "returncode": 0,
+  "test_count": 3,
+  "tool_versions": {
+    "python": "3.15.0",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+  },
+  "comparisons_count": 20,
+  "comparisons": [
+    {
+      "n": 0,
+      "expected": [],
+      "actual": [],
+      "match": true
+    },
+    {
+      "n": 1,
+      "expected": [
+        "Player0"
+      ],
+      "actual": [
+        "Player0"
+      ],
+      "match": true
+    },
+    {
+      "n": 2,
+      "expected": [
+        "Player0",
+        "Player1"
+      ],
+      "actual": [
+        "Player0",
+        "Player1"
+      ],
+      "match": true
+    },
+    {
+      "n": 3,
+      "expected": [
+        "Player0",
+        "Player1",
+        "Player2"
+      ],
+      "actual": [
+        "Player0",
+        "Player1",
+        "Player2"
+      ],
+      "match": true
+    },
+    {
+      "n": 4,
+      "expected": [
+        "Player0",
+        "Player1",
+        "Player2",
+        "Player3"
+      ],
+      "actual": [
+        "Player0",
+        "Player1",
+        "Player2",
+        "Player3"
+      ],
+      "match": true
+    }
+  ],
+  "status": "passed"
+}
