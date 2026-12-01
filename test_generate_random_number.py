@@ -22,12 +22,23 @@ def _load_module():
 
 
 class TestGenerateRandomNumber(unittest.TestCase):
-    """Cover total-contract bounds and post-boundary usability."""
+    """Cover the silent import path and total-contract boundaries."""
+
+    def test_import_has_no_output_then_generator_succeeds(self) -> None:
+        # Line 20, if __name__ == main, keeps the CLI print absent when imported.
+        # Importing is the valid empty-output path; a call remains usable after.
+        stdout_buffer = io.StringIO()
+        with contextlib.redirect_stdout(stdout_buffer):
+            module = _load_module()
+        self.assertEqual(stdout_buffer.getvalue(), "")
+
+        with patch.object(module.random, "randint", return_value=4) as mock_randint:
+            self.assertEqual(module.generate_number(), 4)
+            mock_randint.assert_called_once_with(0, 9)
 
     def test_smallest_and_largest_boundary_results(self) -> None:
         module = _load_module()
-        # Line 13 (`return random.randint(0, 9)`) establishes a total zero-argument
-        # contract with inclusive bounds [0, 9] and no failure/absent-result branch.
+        # Line 17, return random.randint(0, 9), establishes inclusive bounds [0, 9].
         with patch.object(module.random, "randint", return_value=0) as mock_randint:
             self.assertEqual(module.generate_number(), 0)
             mock_randint.assert_called_once_with(0, 9)
