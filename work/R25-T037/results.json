@@ -1,0 +1,39 @@
+{
+  "task": "R25-T037",
+  "target": "simple_calculator.py",
+  "anchors_and_neighbor": [
+    {
+      "expr": "add(2, 3)",
+      "expected": 5,
+      "actual": 5
+    },
+    {
+      "expr": "add(2, 4)",
+      "expected": 6,
+      "actual": 6
+    },
+    {
+      "expr": "subtract(10, 4)",
+      "expected": 6,
+      "actual": 6
+    },
+    {
+      "expr": "multiply(3, 4)",
+      "expected": 12,
+      "actual": 12
+    }
+  ],
+  "doctest": {
+    "attempted": 7,
+    "failed": 0
+  },
+  "native_tests": {
+    "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m unittest test_simple_calculator.py -v",
+    "test_count": 3,
+    "returncode": 0
+  },
+  "tool_versions": {
+    "python": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+  }
+}

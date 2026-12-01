@@ -6,17 +6,32 @@ Provides basic operations: add, subtract, multiply, divide.
 Example usage:
 >>> add(2, 3)
 5
+>>> add(2, 4)
+6
 >>> subtract(10, 4)
 6
 >>> multiply(3, 4)
 12
 >>> divide(8, 2)
 4.0
+
+Worked example for add:
+The inputs are x = 2 and y = 3. Inside add, Python evaluates x + y, so the
+intermediate addition is 2 + 3. The function returns 5; it does not change
+either input.
 """
 
 
 def add(x: float, y: float) -> float:
-    """Return the sum of x and y."""
+    """Return the sum of x and y without mutating inputs.
+
+    Decisive transition: evaluates ``x + y`` directly and returns the resulting sum.
+
+    >>> add(2, 3)
+    5
+    >>> add(2, 4)
+    6
+    """
     return x + y
 
 
