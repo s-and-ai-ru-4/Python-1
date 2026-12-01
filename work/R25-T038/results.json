@@ -1,36 +1,19 @@
 {
   "task": "R25-T038",
   "target": "Generate a random number between 0 to 9.py",
-  "precondition_source_line": 13,
+  "precondition_source_line": 17,
   "precondition_statement": "return random.randint(0, 9)",
+  "absent_output_source_line": 20,
+  "absent_output_statement": "if __name__ == \"__main__\":",
+  "absent_output_case": "import emits no generated number; a normal call succeeds afterward",
   "contract_type": "total zero-argument function over [0, 9]",
   "checks": [
-    {
-      "case": "lower_boundary",
-      "mock_randint": 0,
-      "expected": 0,
-      "actual": 0
-    },
-    {
-      "case": "upper_boundary",
-      "mock_randint": 9,
-      "expected": 9,
-      "actual": 9
-    },
-    {
-      "case": "ordinary_post_boundary",
-      "mock_randint": 4,
-      "expected": 4,
-      "actual": 4
-    }
+    {"case": "module_import_has_no_generated_output", "source_line": 20, "expected": "", "actual": ""},
+    {"case": "ordinary_call_after_empty_import_output", "source_line": 17, "mock_randint": 4, "expected": 4, "actual": 4},
+    {"case": "lower_boundary", "mock_randint": 0, "expected": 0, "actual": 0},
+    {"case": "upper_boundary", "mock_randint": 9, "expected": 9, "actual": 9},
+    {"case": "ordinary_post_boundary", "mock_randint": 4, "expected": 4, "actual": 4}
   ],
-  "native_tests": {
-    "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -m unittest test_generate_random_number.py -v",
-    "test_count": 3,
-    "returncode": 0
-  },
-  "tool_versions": {
-    "python": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
-    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
-  }
+  "native_tests": {"command": "python3 -m unittest test_generate_random_number.py -v", "test_count": 4, "returncode": 0},
+  "tool_versions": {"python": "3.14.7", "platform": "macOS arm64"}
 }
